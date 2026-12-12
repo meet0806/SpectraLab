@@ -1,0 +1,44 @@
+*{box-sizing:border-box}
+:root{--ink:#1b2340;--line:#dfe3ee;--muted:#5d6881;--indigo:#4e43cd;--green:#008477}
+body{margin:0;background:#f6f7fb;color:var(--ink);font:14px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.frame{width:min(1150px,93%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.line,.logo,.legend{display:flex;align-items:center;gap:12px;justify-content:space-between}
+header .line{height:70px;gap:21px}.logo{font-size:22px;letter-spacing:-.9px;gap:9px}
+.sep{border-left:1px solid var(--line);padding-left:20px;color:var(--muted)}header a{margin-left:auto}
+a{color:var(--indigo);text-decoration:none;font-weight:600;font-size:13px}a:hover{text-decoration:underline}
+.local{font-size:12px;color:#086d62;background:#e8f8f3;padding:5px 12px;border-radius:20px;font-weight:600}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1.2px;margin:4px 0}h2{font-size:18px;letter-spacing:-.4px}h3{font-size:14px}
+.intro{padding:29px 0 24px}.eyebrow{color:var(--indigo);font-size:11px;font-weight:700;letter-spacing:1.3px}
+p,footer{color:var(--muted)}.note,footer,small{font-size:12.5px}
+.layout{display:grid;grid-template-columns:326px minmax(0,1fr);gap:21px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 6px #28376f04;padding:22px;margin-bottom:18px}
+button,select,textarea,input{font:inherit;color:var(--ink);background:white;border:1px solid #d4d9e7;border-radius:8px;padding:9px 11px}
+button,summary,select{cursor:pointer}button{font-weight:600;font-size:13px}button:hover{background:#f2f1ff}button:disabled{opacity:.65;cursor:default}
+.switch{display:flex;background:#eff1f7;border-radius:9px;padding:4px;margin:18px 0}
+.switch button{color:var(--muted);flex:1;background:transparent;border:none;padding:7px}
+.switch .selected{background:white;color:var(--indigo);box-shadow:0 1px 4px #22285121}
+label{display:block;font-size:13px;font-weight:600}
+select,input,textarea{display:block;width:100%;margin-top:6px;font-weight:400;font-size:14px}textarea{resize:vertical;min-height:86px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.primary,#cancel{width:100%;margin:5px 0;padding:11px}
+.primary{background:var(--indigo);color:white;border:none;font-size:14px}.primary:hover{background:#4034b4}
+#hint{margin-top:7px}#details{margin:6px 0;font-size:13px}#error{color:#a53e28;font-size:13px;margin-top:6px}
+#history{margin-top:12px;max-height:230px;overflow:auto}
+#history button{width:100%;display:flex;justify-content:space-between;text-align:left;padding:10px 0;border:none;border-top:1px solid var(--line);border-radius:0}
+#history small{color:var(--muted);font-weight:400}
+#title{font-size:24px;letter-spacing:-.8px;margin-top:2px}
+#stats,#trace{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:17px}
+#stats{border:1px solid var(--line);border-radius:11px;padding:14px 0;margin-bottom:23px}
+.cell{padding:0 16px;min-width:0}.cell+.cell{border-left:1px solid var(--line)}
+.cell b{display:block;font-size:23px;letter-spacing:-.6px}.cell small{color:var(--muted);display:block}.cell span{font-weight:600;font-size:12px}
+#trace .cell:first-child{padding-left:0}#trace b{font-size:15px;letter-spacing:0;overflow-wrap:anywhere}
+.legend{font-size:12px;gap:15px}.legend span:before{content:"";display:inline-block;margin-right:6px;width:9px;height:9px;border-radius:2px;background:var(--indigo)}
+.legend span+span:before{background:var(--green)}
+#chart svg{display:block;width:100%;margin:8px 0}
+#finding{font-size:13px;padding:12px 15px;background:#f1f3fd;border-radius:9px;color:#363964}
+details{margin-top:14px;font-size:13px;overflow-wrap:anywhere}summary{font-weight:600}details p{margin:10px 0}
+footer{margin:6px 0 32px}
+@media(max-width:920px){.layout{grid-template-columns:285px minmax(0,1fr);gap:12px}.panel{padding:16px}.cell{padding:0 9px}.cell b{font-size:19px}.cell small{font-size:11px}}
+@media(max-width:760px){.layout{display:flex;flex-direction:column;align-items:stretch;gap:0}aside{display:contents}.recent{order:3}.sep,header a{display:none}header .line{height:60px}.intro{padding:18px 0}.charthead{flex-wrap:wrap;gap:3px}#title{font-size:20px}.cell span{font-size:11px}.cell b{font-size:16px}#trace b{font-size:12px}.legend{font-size:11px}#save{font-size:11px;padding:8px}.cell{padding:0 6px}.eyebrow{font-size:10px}.note{font-size:12px}}
+[hidden]{display:none!important}

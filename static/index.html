@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpectraLab · Research workspace</title>
+<link rel="stylesheet" href="/static/style.css"><script src="/static/ui.js" defer></script>
+</head><body>
+<header><div class="frame line">
+<strong class="logo"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#493fd2"/><path d="M6 19h4l3-8 5 15 5-18 3 11h4" stroke="white" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> SpectraLab</strong>
+<span class="sep">Research workspace</span>
+<a href="/docs">API docs ↗</a><span class="local">● &nbsp; Local session</span>
+</div></header>
+<main class="frame">
+<section class="intro"><div class="eyebrow">WISCONSIN DIAGNOSTIC BREAST CANCER &nbsp; / &nbsp; UCI</div>
+<h1>Compare image measurements</h1>
+<p>Explore group differences across <b>569 records</b> with a reproducible bootstrap analysis.</p></section>
+<div class="layout">
+<aside><form id="form" class="panel">
+<h2>Analysis setup</h2>
+<div class="switch"><button type="button" id="ai" class="selected">AI planner</button><button type="button" id="manual">Manual</button></div>
+<label id="ask">Research question<textarea id="question" maxlength="240" required>Compare mean radius between groups</textarea></label>
+<label id="pick" hidden>Mean measurement<select id="feature"></select></label>
+<div class="fields"><label>Resamples<select id="draws"><option>1000</option><option selected>5000</option><option>10000</option><option>20000</option></select></label>
+<label>Random seed<input type="number" id="seed" min="0" max="4294967295" value="42" required></label></div>
+<button class="primary" id="plan">Review plan &nbsp; →</button>
+<p class="note" id="hint">The model selects a measurement. You approve the calculation.</p>
+<div id="review" hidden><h3>Confirm comparison</h3><p id="details"></p><button type="button" class="primary" id="approve">Approve &amp; run</button><button type="button" id="cancel">Cancel plan</button></div>
+<div id="error" role="alert"></div>
+</form>
+<section class="panel recent"><h2>Recent runs</h2><div id="history"></div></section></aside>
+<div>
+<section class="panel output">
+<div class="line"><div><div id="status" class="eyebrow">SAMPLE RESULT</div><h2 id="title">Loading…</h2></div><button id="save">Export JSON ↓</button></div>
+<div id="stats"></div>
+<div class="line charthead"><h3>Distribution by group</h3><div class="legend"><span>Malignant</span><span>Benign</span></div></div>
+<p class="note">Percentage of each group in each bin</p>
+<div id="chart"></div>
+<p id="finding"></p>
+<details><summary>Method and provenance</summary><p id="method"></p><a href="https://doi.org/10.24432/C5DW2B">UCI dataset ↗</a></details>
+</section>
+<section class="panel trace"><div class="line"><h2>Execution trace</h2><a href="/api/spans">OpenTelemetry ↗</a></div><div id="trace"></div></section>
+</div></div>
+<footer>Research demonstration only. Uses public, pre-labeled observations. No individual predictions or clinical recommendations.</footer></main>
+</body></html>
